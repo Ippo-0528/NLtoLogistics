@@ -1,0 +1,941 @@
+=== 抽出された論理化候補 ===
+彼 -> subject / subj_彼
+いつも電車で通勤する -> predicate / pred_いつも電車で通勤する
+
+=== 文型認識 ===
+XはY
+
+=== 論理式 ===
+pred_いつも電車で通勤する[subj_彼] = 1.0
+
+入力> ^Z
+[20]+  Stopped                 python3 logicalize.py
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ ls
+__pycache__		label_tokens.py		subject_dict.py		unknown_log.json
+adverb_dict.py		labeler.py		syntax_cfg_parser.py
+auto_all_learner.py	logicalize.py		train01.txt
+auto_dict_learner.py	predicate_dict.py	train02.txt
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 logicalize.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+入力> ネズミは大体くさい
+translate target: くさい role: predicate
+raw gemini text: 'smelly'
+=== 学習前ラベル ===
+ネズミ -> subject / subj_ネズミ
+くさい -> predicate / pred_くさい
+大体 -> adverb / adv_大体
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': {'くさい': 'smelly'}}
+
+=== 学習後ラベル ===
+ネズミ -> subject / subj_ネズミ
+くさい -> predicate / smelly
+大体 -> adverb / adv_大体
+
+=== 文型認識 ===
+XはADV Y
+
+=== 論理式 ===
+smelly[subj_ネズミ] = adv_大体
+
+入力> ^[[A
+エラー> 主語境界の助詞「は」または「が」が見つかりません
+
+入力> ネズミは大体くさい
+=== 学習前ラベル ===
+ネズミ -> subject / subj_ネズミ
+くさい -> predicate / smelly
+大体 -> adverb / adv_大体
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+ネズミ -> subject / subj_ネズミ
+くさい -> predicate / smelly
+大体 -> adverb / adv_大体
+
+=== 文型認識 ===
+XはADV Y
+
+=== 論理式 ===
+smelly[subj_ネズミ] = adv_大体
+
+入力> 
+エラー> 主語境界の助詞「は」または「が」が見つかりません
+
+入力> 
+エラー> 主語境界の助詞「は」または「が」が見つかりません
+
+入力> ネズミは大体くさい
+=== 学習前ラベル ===
+ネズミ -> subject / subj_ネズミ
+くさい -> predicate / smelly
+大体 -> adverb / adv_大体
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+ネズミ -> subject / subj_ネズミ
+くさい -> predicate / smelly
+大体 -> adverb / adv_大体
+
+=== 文型認識 ===
+XはADV Y
+
+=== 論理式 ===
+smelly[subj_ネズミ] = adv_大体
+
+入力> ^Z
+[21]+  Stopped                 python3 logicalize.py
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 logicalize.py
+Traceback (most recent call last):
+  File "/Users/ippofujita/Documents/MainConsole/NL_Interface/logicalize.py", line 6, in <module>
+    from labeler import semantic_label
+  File "/Users/ippofujita/Documents/MainConsole/NL_Interface/labeler.py", line 12, in <module>
+    from adverb_dict import ADVERB_DICT
+ImportError: cannot import name 'ADVERB_DICT' from 'adverb_dict' (/Users/ippofujita/Documents/MainConsole/NL_Interface/adverb_dict.py)
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 logicalize.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+入力> ネズミは大体くさい
+=== 学習前ラベル ===
+ネズミ -> subject / mouse
+くさい -> predicate / smelly
+大体 -> adverb / 0.75
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+ネズミ -> subject / mouse
+くさい -> predicate / smelly
+大体 -> adverb / 0.75
+
+=== 文型認識 ===
+XはADV Y
+
+=== 論理式 ===
+smelly[mouse] = 0.75
+
+入力> 一歩は大体風邪気味
+translate target: 気味 role: predicate
+raw gemini text: 'feel'
+=== 学習前ラベル ===
+一歩 -> subject / Ippo
+風邪気味 -> predicate / pred_風邪気味
+大体 -> adverb / 0.75
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': {'気味': 'feel'}}
+
+=== 学習後ラベル ===
+一歩 -> subject / Ippo
+風邪気味 -> predicate / pred_風邪気味
+大体 -> adverb / 0.75
+
+=== 文型認識 ===
+XはADV Y
+
+=== 論理式 ===
+pred_風邪気味[Ippo] = 0.75
+
+入力> ^[[A^[[B^Z
+[22]+  Stopped                 python3 logicalize.py
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 yakinamasi.py
+
+===== Restart 1/10 (seed=42) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0285680%     2.20%     0:00:00     0:00:00
+
+===== Restart 2/10 (seed=43) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0108750%     1.60%     0:00:00     0:00:00
+
+===== Restart 3/10 (seed=44) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0068830%     0.60%     0:00:00     0:00:00
+
+===== Restart 4/10 (seed=45) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0081200%     0.80%     0:00:00     0:00:00
+
+===== Restart 5/10 (seed=46) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0469470%     2.20%     0:00:00     0:00:00
+
+===== Restart 6/10 (seed=47) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0126100%     1.40%     0:00:00     0:00:00
+
+===== Restart 7/10 (seed=48) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0274340%     2.00%     0:00:00     0:00:00
+
+===== Restart 8/10 (seed=49) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0174380%     1.60%     0:00:00     0:00:00
+
+===== Restart 9/10 (seed=50) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0144670%     1.60%     0:00:00     0:00:00
+
+===== Restart 10/10 (seed=51) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0170880%     2.40%     0:00:00     0:00:00
+
+
+######## FINAL BEST ########
+best max residual = 0.006883
+
+=== Atom values ===
+ 1. falcon    = 0.0000101101101110b  (int= 2926, fixed=0.044647)
+ 2. bird      = 0.1001111111110111b  (int=40951, fixed=0.624863)
+ 3. fly       = 0.0011111001001001b  (int=15945, fixed=0.243301)
+ 4. pigeon    = 0.0001000110101111b  (int= 4527, fixed=0.069077)
+ 5. reflexes  = 0.1010111011111001b  (int=44793, fixed=0.683487)
+ 6. penguin   = 0.1000000011110100b  (int=33012, fixed=0.503723)
+ 7. bicycle   = 0.1100010000011100b  (int=50204, fixed=0.766052)
+
+=== Knowledge report ===
+(1) bird[falcon] target=1.0000  pred=0.997266  residual=-0.002734
+(2) fly[falcon] target=0.9000  pred=0.899522  residual=-0.000478
+(3) bird[pigeon] target=1.0000  pred=0.998233  residual=-0.001767
+(4) fly[pigeon] target=0.9000  pred=0.906782  residual=+0.006782
+(5) reflexes[fly] target=0.7500  pred=0.743117  residual=-0.006883
+(6) bird[penguin] target=1.0000  pred=1.000000  residual=+0.000000
+(7) fly[penguin] target=0.0000  pred=0.001939  residual=+0.001939
+(8) bicycle[falcon] target=0.0000  pred=0.004101  residual=+0.004101
+(9) bicycle[reflexes] target=0.7500  pred=0.754939  residual=+0.004939
+max residual = 0.006883
+
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 re_yakinamasi.py
+
+===== Restart 1/10 (seed=42) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0285680%     2.20%     0:00:00     0:00:00
+
+===== Restart 2/10 (seed=43) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0108750%     1.60%     0:00:00     0:00:00
+
+===== Restart 3/10 (seed=44) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0068830%     0.60%     0:00:00     0:00:00
+
+===== Restart 4/10 (seed=45) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0081200%     0.80%     0:00:00     0:00:00
+
+===== Restart 5/10 (seed=46) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0469470%     2.20%     0:00:00     0:00:00
+
+===== Restart 6/10 (seed=47) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0126100%     1.40%     0:00:00     0:00:00
+
+===== Restart 7/10 (seed=48) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0274340%     2.00%     0:00:00     0:00:00
+
+===== Restart 8/10 (seed=49) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0174380%     1.60%     0:00:00     0:00:00
+
+===== Restart 9/10 (seed=50) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0144670%     1.60%     0:00:00     0:00:00
+
+===== Restart 10/10 (seed=51) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0170880%     2.40%     0:00:00     0:00:00
+
+
+######## FINAL BEST ########
+best max residual = 0.006883
+
+=== Atom values ===
+ 1. falcon       = 0.0000101101101110b  (int= 2926, fixed=0.044647)
+ 2. bird         = 0.1001111111110111b  (int=40951, fixed=0.624863)
+ 3. fly          = 0.0011111001001001b  (int=15945, fixed=0.243301)
+ 4. pigeon       = 0.0001000110101111b  (int= 4527, fixed=0.069077)
+ 5. reflexes     = 0.1010111011111001b  (int=44793, fixed=0.683487)
+ 6. penguin      = 0.1000000011110100b  (int=33012, fixed=0.503723)
+ 7. bicycle      = 0.1100010000011100b  (int=50204, fixed=0.766052)
+
+=== Knowledge report ===
+(1) bird[falcon] target=1.0000  pred=0.997266  residual=-0.002734
+(2) fly[falcon] target=0.9000  pred=0.899522  residual=-0.000478
+(3) bird[pigeon] target=1.0000  pred=0.998233  residual=-0.001767
+(4) fly[pigeon] target=0.9000  pred=0.906782  residual=+0.006782
+(5) reflexes[fly] target=0.7500  pred=0.743117  residual=-0.006883
+(6) bird[penguin] target=1.0000  pred=1.000000  residual=+0.000000
+(7) fly[penguin] target=0.0000  pred=0.001939  residual=+0.001939
+(8) bicycle[falcon] target=0.0000  pred=0.004101  residual=+0.004101
+(9) bicycle[reflexes] target=0.7500  pred=0.754939  residual=+0.004939
+max residual = 0.006883
+
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 export_knowledge/py
+/opt/homebrew/Cellar/python@3.11/3.11.14_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/ippofujita/Documents/MainConsole/NL_Interface/export_knowledge/py': [Errno 2] No such file or directory
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 export_knowledge.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+[OK] 隼は鳥である
+     -> bird[falcon] = 1.0
+[OK] 隼はほぼ飛ぶ
+     -> fly[falcon] = 0.9
+[OK] 鳩は鳥である
+     -> bird[pigeon] = 1.0
+[OK] 鳩はほぼ飛ぶ
+     -> fly[pigeon] = 0.9
+[OK] 飛ぶものはだいたい反射神経が優れている
+     -> reflexes[subj_飛ぶもの] = 0.75
+[OK] ペンギンは鳥である
+     -> bird[penguin] = 1.0
+[OK] ペンギンは決して飛ばない
+     -> pred_決して飛ば[penguin] = 0.0
+translate target: 乗る role: predicate
+raw gemini text: 'ride'
+[OK] 隼は決して自転車に乗らない
+     -> pred_決して自転車に乗ら[falcon] = 0.0
+translate target: 神経 role: subject
+raw gemini text: 'nerve'
+[OK] 反射神経が優れているものはだいたい自転車に乗る
+     -> pred_優れているものはだいたい自転車に乗る[subj_反射神経] = 1.0
+
+=== knowledge_base.json を保存しました ===
+{
+  "atom_names": [
+    "bird",
+    "falcon",
+    "fly",
+    "penguin",
+    "pigeon",
+    "pred_優れているものはだいたい自転車に乗る",
+    "pred_決して自転車に乗ら",
+    "pred_決して飛ば",
+    "reflexes",
+    "subj_反射神経",
+    "subj_飛ぶもの"
+  ],
+  "knowledges": [
+    [
+      "bird",
+      "falcon",
+      1.0
+    ],
+    [
+      "fly",
+      "falcon",
+      0.9
+    ],
+    [
+      "bird",
+      "pigeon",
+      1.0
+    ],
+    [
+      "fly",
+      "pigeon",
+      0.9
+    ],
+    [
+      "reflexes",
+      "subj_飛ぶもの",
+      0.75
+    ],
+    [
+      "bird",
+      "penguin",
+      1.0
+    ],
+    [
+      "pred_決して飛ば",
+      "penguin",
+      0.0
+    ],
+    [
+      "pred_決して自転車に乗ら",
+      "falcon",
+      0.0
+    ],
+    [
+      "pred_優れているものはだいたい自転車に乗る",
+      "subj_反射神経",
+      1.0
+    ]
+  ]
+}
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ ls
+__pycache__		knowledge_base.json	re_yakinamasi.py	unknown_log.json
+adverb_dict.py		label_tokens.py		subject_dict.py		yakinamasi.py
+auto_all_learner.py	labeler.py		syntax_cfg_parser.py
+auto_dict_learner.py	logicalize.py		train01.txt
+export_knowledge.py	predicate_dict.py	train02.txt
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 logicalize.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+入力> クジラは空を飛ばない
+=== 学習前ラベル ===
+クジラ -> subject / subj_クジラ
+空を飛ば -> negative_predicate / pred_空を飛ば, truth=0.0
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+クジラ -> subject / subj_クジラ
+空を飛ば -> negative_predicate / pred_空を飛ば, truth=0.0
+
+=== 文型認識 ===
+XはYない
+
+=== 論理式 ===
+pred_空を飛ば[subj_クジラ] = 0.0
+
+入力> 蝶々は空を飛ぶ
+translate target: 蝶々 role: subject
+raw gemini text: 'butterfly'
+=== 学習前ラベル ===
+蝶々 -> subject / subj_蝶々
+空を飛ぶ -> predicate / pred_空を飛ぶ
+
+=== 学習結果 ===
+{'learned_subject': {'蝶々': 'butterfly'}, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+蝶々 -> subject / butterfly
+空を飛ぶ -> predicate / pred_空を飛ぶ
+
+=== 文型認識 ===
+XはY
+
+=== 論理式 ===
+pred_空を飛ぶ[butterfly] = 1.0
+
+入力> ^Z
+[23]+  Stopped                 python3 logicalize.py
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 logicalize.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+入力> クジラは空を飛ばない
+=== 学習前ラベル ===
+クジラ -> subject / subj_クジラ
+空を飛ぶ -> negative_predicate / pred_空を飛ぶ, truth=0.0
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+クジラ -> subject / subj_クジラ
+空を飛ぶ -> negative_predicate / pred_空を飛ぶ, truth=0.0
+
+=== 文型認識 ===
+XはYない
+
+=== 論理式 ===
+pred_空を飛ぶ[subj_クジラ] = 0.0
+
+入力> 人は空を飛ばない
+translate target: 人 role: subject
+raw gemini text: 'person'
+=== 学習前ラベル ===
+人 -> subject / subj_人
+空を飛ぶ -> negative_predicate / pred_空を飛ぶ, truth=0.0
+
+=== 学習結果 ===
+{'learned_subject': {'人': 'person'}, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+人 -> subject / person
+空を飛ぶ -> negative_predicate / pred_空を飛ぶ, truth=0.0
+
+=== 文型認識 ===
+XはYない
+
+=== 論理式 ===
+pred_空を飛ぶ[person] = 0.0
+
+入力> クジラは空を飛ばない
+=== 学習前ラベル ===
+クジラ -> subject / subj_クジラ
+空を飛ぶ -> negative_predicate / pred_空を飛ぶ, truth=0.0
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+クジラ -> subject / subj_クジラ
+空を飛ぶ -> negative_predicate / pred_空を飛ぶ, truth=0.0
+
+=== 文型認識 ===
+XはYない
+
+=== 論理式 ===
+pred_空を飛ぶ[subj_クジラ] = 0.0
+
+入力> 魚は走らない
+=== 学習前ラベル ===
+魚 -> subject / fish
+走る -> negative_predicate / run, truth=0.0
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+魚 -> subject / fish
+走る -> negative_predicate / run, truth=0.0
+
+=== 文型認識 ===
+XはYない
+
+=== 論理式 ===
+run[fish] = 0.0
+
+入力> クジラは飛ばない
+=== 学習前ラベル ===
+クジラ -> subject / subj_クジラ
+飛ぶ -> negative_predicate / fly, truth=0.0
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+クジラ -> subject / subj_クジラ
+飛ぶ -> negative_predicate / fly, truth=0.0
+
+=== 文型認識 ===
+XはYない
+
+=== 論理式 ===
+fly[subj_クジラ] = 0.0
+
+入力> 鯨は飛ばない
+=== 学習前ラベル ===
+鯨 -> subject / whale
+飛ぶ -> negative_predicate / fly, truth=0.0
+
+=== 学習結果 ===
+{'learned_subject': None, 'learned_predicate': None}
+
+=== 学習後ラベル ===
+鯨 -> subject / whale
+飛ぶ -> negative_predicate / fly, truth=0.0
+
+=== 文型認識 ===
+XはYない
+
+=== 論理式 ===
+fly[whale] = 0.0
+
+入力> ^Z
+[24]+  Stopped                 python3 logicalize.py
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 export_knowledge.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+[OK] 隼は鳥である
+     -> bird[falcon] = 1.0
+[OK] 隼はほぼ飛ぶ
+     -> fly[falcon] = 0.9
+[OK] 鳩は鳥である
+     -> bird[pigeon] = 1.0
+[OK] 鳩はほぼ飛ぶ
+     -> fly[pigeon] = 0.9
+[OK] 飛ぶものはだいたい反射神経が優れている
+     -> reflexes[subj_飛ぶもの] = 0.75
+[OK] ペンギンは鳥である
+     -> bird[penguin] = 1.0
+[OK] ペンギンは決して飛ばない
+     -> pred_決して飛ぶ[penguin] = 0.0
+[OK] 隼は決して自転車に乗らない
+     -> pred_決して自転車に乗る[falcon] = 0.0
+[OK] 反射神経が優れているものはだいたい自転車に乗る
+     -> bicycle[subj_反射神経が優れているもの] = 0.75
+
+=== knowledge_base.json を保存しました ===
+{
+  "atom_names": [
+    "bicycle",
+    "bird",
+    "falcon",
+    "fly",
+    "penguin",
+    "pigeon",
+    "pred_決して自転車に乗る",
+    "pred_決して飛ぶ",
+    "reflexes",
+    "subj_反射神経が優れているもの",
+    "subj_飛ぶもの"
+  ],
+  "knowledges": [
+    [
+      "bird",
+      "falcon",
+      1.0
+    ],
+    [
+      "fly",
+      "falcon",
+      0.9
+    ],
+    [
+      "bird",
+      "pigeon",
+      1.0
+    ],
+    [
+      "fly",
+      "pigeon",
+      0.9
+    ],
+    [
+      "reflexes",
+      "subj_飛ぶもの",
+      0.75
+    ],
+    [
+      "bird",
+      "penguin",
+      1.0
+    ],
+    [
+      "pred_決して飛ぶ",
+      "penguin",
+      0.0
+    ],
+    [
+      "pred_決して自転車に乗る",
+      "falcon",
+      0.0
+    ],
+    [
+      "bicycle",
+      "subj_反射神経が優れているもの",
+      0.75
+    ]
+  ]
+}
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 re_yakinamasi.py
+
+===== Restart 1/10 (seed=42) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0011150%     0.60%     0:00:00     0:00:00
+
+===== Restart 2/10 (seed=43) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0018150%     1.80%     0:00:00     0:00:00
+
+===== Restart 3/10 (seed=44) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0000460%     1.40%     0:00:00     0:00:00
+
+===== Restart 4/10 (seed=45) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0000110%     2.00%     0:00:00     0:00:00
+
+===== Restart 5/10 (seed=46) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0001060%     2.00%     0:00:00     0:00:00
+
+===== Restart 6/10 (seed=47) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0000070%     3.80%     0:00:00     0:00:00
+
+===== Restart 7/10 (seed=48) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0001520%     1.80%     0:00:00     0:00:00
+
+===== Restart 8/10 (seed=49) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0009860%     1.80%     0:00:00     0:00:00
+
+===== Restart 9/10 (seed=50) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0003660%     0.40%     0:00:01     0:00:00
+
+===== Restart 10/10 (seed=51) =====
+ Temperature        Energy    Accept   Improve     Elapsed   Remaining
+best energy in this run = 0.0010120%     0.80%     0:00:00     0:00:00
+
+
+######## FINAL BEST ########
+best max residual = 0.000007
+
+=== Atom values ===
+ 1. bicycle      = 0.1000111111111111b  (int=36863, fixed=0.562485)
+ 2. bird         = 0.1111111111111101b  (int=65533, fixed=0.999954)
+ 3. falcon       = 0.1001111111111101b  (int=40957, fixed=0.624954)
+ 4. fly          = 0.1100111111111111b  (int=53247, fixed=0.812485)
+ 5. penguin      = 0.0100000000001000b  (int=16392, fixed=0.250122)
+ 6. pigeon       = 0.1001111111111101b  (int=40957, fixed=0.624954)
+ 7. pred_決して自転車に乗る = 0.0110000000000000b  (int=24576, fixed=0.375000)
+ 8. pred_決して飛ぶ   = 0.0000001001100010b  (int=  610, fixed=0.009308)
+ 9. reflexes     = 0.1101000101010000b  (int=53584, fixed=0.817627)
+10. subj_反射神経が優れているもの = 0.1011111111111111b  (int=49151, fixed=0.749985)
+11. subj_飛ぶもの    = 0.1010101010101011b  (int=43691, fixed=0.666672)
+
+=== Knowledge report ===
+(1) bird[falcon] target=1.0000  pred=1.000000  residual=+0.000000
+(2) fly[falcon] target=0.9000  pred=0.899993  residual=-0.000007
+(3) bird[pigeon] target=1.0000  pred=1.000000  residual=+0.000000
+(4) fly[pigeon] target=0.9000  pred=0.899993  residual=-0.000007
+(5) reflexes[subj_飛ぶもの] target=0.7500  pred=0.749994  residual=-0.000006
+(6) bird[penguin] target=1.0000  pred=1.000000  residual=+0.000000
+(7) pred_決して飛ぶ[penguin] target=0.0000  pred=0.000000  residual=+0.000000
+(8) pred_決して自転車に乗る[falcon] target=0.0000  pred=0.000000  residual=+0.000000
+(9) bicycle[subj_反射神経が優れているもの] target=0.7500  pred=0.749995  residual=-0.000005
+max residual = 0.000007
+
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 ga_optimize.py
+Generation   0: best max residual = 0.661500
+Generation  10: best max residual = 0.210002
+Generation  20: best max residual = 0.186251
+Generation  30: best max residual = 0.147846
+Generation  40: best max residual = 0.130493
+Generation  50: best max residual = 0.126712
+Generation  60: best max residual = 0.097790
+Generation  70: best max residual = 0.090758
+Generation  80: best max residual = 0.039817
+Generation  90: best max residual = 0.033207
+Generation 100: best max residual = 0.032968
+Generation 110: best max residual = 0.032968
+Generation 120: best max residual = 0.032968
+Generation 130: best max residual = 0.032968
+Generation 140: best max residual = 0.032968
+Generation 150: best max residual = 0.032968
+Generation 160: best max residual = 0.032968
+Generation 170: best max residual = 0.032968
+Generation 180: best max residual = 0.032968
+Generation 190: best max residual = 0.032968
+Generation 200: best max residual = 0.032968
+Generation 210: best max residual = 0.032968
+Generation 220: best max residual = 0.032968
+Generation 230: best max residual = 0.032968
+Generation 240: best max residual = 0.032893
+Generation 250: best max residual = 0.032893
+Generation 260: best max residual = 0.032893
+Generation 270: best max residual = 0.032893
+Generation 280: best max residual = 0.032893
+Generation 290: best max residual = 0.032893
+Generation 299: best max residual = 0.032893
+
+######## FINAL BEST ########
+best max residual = 0.032893
+
+=== Atom values ===
+ 1. falcon    = 0.0010001010111110b  (int= 8894, fixed=0.135712)
+ 2. bird      = 0.1111111011001001b  (int=65225, fixed=0.995255)
+ 3. fly       = 0.0010110000000100b  (int=11268, fixed=0.171936)
+ 4. pigeon    = 0.0010101011101010b  (int=10986, fixed=0.167633)
+ 5. reflexes  = 0.1010001101111111b  (int=41855, fixed=0.638657)
+ 6. penguin   = 0.1100001111010101b  (int=50133, fixed=0.764969)
+ 7. bicycle   = 0.1101010010000000b  (int=54400, fixed=0.830078)
+
+=== Knowledge report ===
+(1) bird[falcon] target=1.0000  pred=0.993928  residual=-0.006072
+(2) fly[falcon] target=0.9000  pred=0.921520  residual=+0.021520
+(3) bird[pigeon] target=1.0000  pred=0.996905  residual=-0.003095
+(4) fly[pigeon] target=0.9000  pred=0.932095  residual=+0.032095
+(5) reflexes[fly] target=0.7500  pred=0.727370  residual=-0.022630
+(6) bird[penguin] target=1.0000  pred=0.994495  residual=-0.005505
+(7) fly[penguin] target=0.0000  pred=0.000080  residual=+0.000080
+(8) bicycle[falcon] target=0.0000  pred=0.014392  residual=+0.014392
+(9) bicycle[reflexes] target=0.7500  pred=0.782893  residual=+0.032893
+max residual = 0.032893
+
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 ga_optimize.py
+=== Loaded knowledge base ===
+number of atoms      : 11
+number of knowledges : 9
+
+Generation   0: best max residual = 0.361577
+Generation  10: best max residual = 0.219688
+Generation  20: best max residual = 0.096975
+Generation  30: best max residual = 0.075520
+Generation  40: best max residual = 0.041809
+Generation  50: best max residual = 0.036844
+Generation  60: best max residual = 0.034908
+Generation  70: best max residual = 0.034238
+Generation  80: best max residual = 0.034236
+Generation  90: best max residual = 0.034236
+Generation 100: best max residual = 0.034227
+Generation 110: best max residual = 0.034227
+Generation 120: best max residual = 0.033946
+Generation 130: best max residual = 0.033946
+Generation 140: best max residual = 0.033946
+Generation 150: best max residual = 0.033946
+Generation 160: best max residual = 0.033946
+Generation 170: best max residual = 0.033946
+Generation 180: best max residual = 0.033946
+Generation 190: best max residual = 0.033946
+Generation 200: best max residual = 0.033946
+Generation 210: best max residual = 0.033946
+Generation 220: best max residual = 0.033946
+Generation 230: best max residual = 0.033946
+Generation 240: best max residual = 0.033946
+Generation 250: best max residual = 0.033946
+Generation 260: best max residual = 0.033946
+Generation 270: best max residual = 0.033946
+Generation 280: best max residual = 0.033946
+Generation 290: best max residual = 0.033928
+Generation 299: best max residual = 0.033928
+
+######## FINAL BEST ########
+best max residual = 0.033928
+
+=== Atom values ===
+ 1. bicycle              = 0.1011101110010011b  (int=48019, fixed=0.732712)
+ 2. bird                 = 0.1111111011010101b  (int=65237, fixed=0.995438)
+ 3. falcon               = 0.1101000011001001b  (int=53449, fixed=0.815567)
+ 4. fly                  = 0.1100111011101111b  (int=52975, fixed=0.808334)
+ 5. penguin              = 0.1100001110111000b  (int=50104, fixed=0.764526)
+ 6. pigeon               = 0.1110111011101111b  (int=61167, fixed=0.933334)
+ 7. pred_決して自転車に乗る       = 0.0000101100110000b  (int= 2864, fixed=0.043701)
+ 8. pred_決して飛ぶ           = 0.0010010100010011b  (int= 9491, fixed=0.144821)
+ 9. reflexes             = 0.0011010101101100b  (int=13676, fixed=0.208679)
+10. subj_反射神経が優れているもの    = 0.0000111010010001b  (int= 3729, fixed=0.056900)
+11. subj_飛ぶもの            = 0.0001110101110101b  (int= 7541, fixed=0.115067)
+
+=== Knowledge report ===
+(1) bird[falcon] target=1.0000  pred=0.999850  residual=-0.000150
+(2) fly[falcon] target=0.9000  pred=0.923366  residual=+0.023366
+(3) bird[pigeon] target=1.0000  pred=0.999313  residual=-0.000687
+(4) fly[pigeon] target=0.9000  pred=0.866072  residual=-0.033928
+(5) reflexes[subj_飛ぶもの] target=0.7500  pred=0.726164  residual=-0.023836
+(6) bird[penguin] target=1.0000  pred=0.994092  residual=-0.005908
+(7) pred_決して飛ぶ[penguin] target=0.0000  pred=0.005429  residual=+0.005429
+(8) pred_決して自転車に乗る[falcon] target=0.0000  pred=0.000000  residual=+0.000000
+(9) bicycle[subj_反射神経が優れているもの] target=0.7500  pred=0.725396  residual=-0.024604
+max residual = 0.033928
+
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ ls
+__pycache__		ga_optimize.py		predicate_dict.py	train02.txt
+adverb_dict.py		knowledge_base.json	re_yakinamasi.py	unknown_log.json
+auto_all_learner.py	label_tokens.py		subject_dict.py		yakinamasi.py
+auto_dict_learner.py	labeler.py		syntax_cfg_parser.py
+export_knowledge.py	logicalize.py		train01.txt
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ 
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 export_knowledge.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+入力txtファイル名> input
+出力jsonファイル名> test
+Traceback (most recent call last):
+  File "/Users/ippofujita/Documents/MainConsole/NL_Interface/export_knowledge.py", line 88, in <module>
+    sentences = load_sentences_from_txt(input_file)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ippofujita/Documents/MainConsole/NL_Interface/export_knowledge.py", line 39, in load_sentences_from_txt
+    raise FileNotFoundError(f"{filepath} が見つかりません")
+FileNotFoundError: input が見つかりません
+(myvenv311) IpponoMac-mini:NL_Interface ippofujita$ python3 export_knowledge.py
+GEMINI_API_KEY exists: True
+GEMINI_BACKEND: google_generativeai
+入力txtファイル名> input.txt
+出力jsonファイル名> text
+[OK] 隼は鳥である
+     -> bird[falcon] = 1.0
+[OK] 隼はほぼ飛ぶ
+     -> fly[falcon] = 0.9
+[OK] 鳩は鳥である
+     -> bird[pigeon] = 1.0
+[OK] 鳩はほぼ飛ぶ
+     -> fly[pigeon] = 0.9
+[OK] 飛ぶものはだいたい反射神経が優れている
+     -> reflexes[subj_飛ぶもの] = 0.75
+[OK] ペンギンは鳥である
+     -> bird[penguin] = 1.0
+[OK] ペンギンは決して飛ばない
+     -> pred_決して飛ぶ[penguin] = 0.0
+[OK] 隼は決して自転車に乗らない
+     -> pred_決して自転車に乗る[falcon] = 0.0
+[OK] 反射神経が優れているものはだいたい自転車に乗る
+     -> bicycle[subj_反射神経が優れているもの] = 0.75
+
+=== text を保存しました ===
+{
+  "atom_names": [
+    "bicycle",
+    "bird",
+    "falcon",
+    "fly",
+    "penguin",
+    "pigeon",
+    "pred_決して自転車に乗る",
+    "pred_決して飛ぶ",
+    "reflexes",
+    "subj_反射神経が優れているもの",
+    "subj_飛ぶもの"
+  ],
+  "knowledges": [
+    [
+      "bird",
+      "falcon",
+      1.0
+    ],
+    [
+      "fly",
+      "falcon",
+      0.9
+    ],
+    [
+      "bird",
+      "pigeon",
+      1.0
+    ],
+    [
+      "fly",
+      "pigeon",
+      0.9
+    ],
+    [
+      "reflexes",
+      "subj_飛ぶもの",
+      0.75
+    ],
+    [
+      "bird",
+      "penguin",
+      1.0
+    ],
+    [
+      "pred_決して飛ぶ",
+      "penguin",
+      0.0
+    ],
+    [
+      "pred_決して自転車に乗る",
+      "falcon",
+      0.0
+    ],
+    [
+      "bicycle",
+      "subj_反射神経が優れているもの",
+      0.75
+    ]
+  ]
+}
