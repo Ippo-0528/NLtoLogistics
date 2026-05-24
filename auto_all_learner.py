@@ -16,12 +16,10 @@ load_dotenv()
 
 GEMINI_API_KEY = os.environ.get("GOOGLE_API_KEY")
 
-# --- Gemini client 初期化（新旧両対応） ---
 GEMINI_BACKEND = None
 gemini_client = None
 gemini_model = None
 
-# 新しい google-genai を優先
 try:
     from google import genai
     gemini_client = genai.Client(api_key=GEMINI_API_KEY)
@@ -29,7 +27,6 @@ try:
 except Exception:
     pass
 
-# 旧 google-generativeai はフォールバック
 if gemini_client is None:
     try:
         import google.generativeai as genai_old
@@ -48,9 +45,6 @@ SUBJECT_DICT_FILE = Path("subject_dict.py")
 PREDICATE_DICT_FILE = Path("predicate_dict.py")
 
 
-# ==========================================
-# 1. 最低限の翻訳メモリ
-# ==========================================
 MANUAL_TRANSLATION_MEMORY = {
     "犬": "dog",
     "猫": "cat",
@@ -76,9 +70,7 @@ MANUAL_TRANSLATION_MEMORY = {
 }
 
 
-# ==========================================
-# 2. 基本ユーティリティ
-# ==========================================
+#ユーティリティ
 def tokenize_text(text: str, split_mode=SplitMode.C):
     return list(tokenizer.tokenize(text, split_mode))
 
@@ -113,9 +105,7 @@ def fallback_predicate_symbol(text: str) -> str:
     return f"pred_{sanitize_symbol(text)}"
 
 
-# ==========================================
-# 3. 英語変換
-# ==========================================
+#翻訳部
 def translate_to_english(japanese_text: str, role: str = "general") -> Optional[str]:
     # まず手動翻訳メモリ
     if japanese_text in MANUAL_TRANSLATION_MEMORY:
@@ -196,9 +186,7 @@ def translate_to_english(japanese_text: str, role: str = "general") -> Optional[
         return None
 
 
-# ==========================================
-# 4. 進行形化
-# ==========================================
+# 4. 進行形化処理
 def to_ing_form(verb_en: str) -> str:
     irregular = {
         "run": "running",
@@ -224,9 +212,8 @@ def to_ing_form(verb_en: str) -> str:
     return verb_en + "ing"
 
 
-# ==========================================
-# 5. 主語核・述語核の抽出
-# ==========================================
+
+#主語・述語核抽出
 def extract_subject_head(subject_text: str) -> str:
     tokens = [token_to_dict(t) for t in tokenize_text(subject_text, SplitMode.C)]
     nouns = [t for t in tokens if t["pos_major"] == "名詞"]
@@ -264,9 +251,7 @@ def extract_predicate_head(predicate_text: str) -> Dict[str, Any]:
     }
 
 
-# ==========================================
-# 6. 辞書ファイルの保存
-# ==========================================
+
 def save_python_dict(py_file: Path, var_name: str, data: Dict[str, str]) -> None:
     sorted_items = dict(sorted(data.items(), key=lambda x: x[0]))
     lines = [f"{var_name} = {{\n"]
@@ -276,9 +261,6 @@ def save_python_dict(py_file: Path, var_name: str, data: Dict[str, str]) -> None
     py_file.write_text("".join(lines), encoding="utf-8")
 
 
-# ==========================================
-# 7. 学習本体
-# ==========================================
 def learn_subject(subject_text: str) -> Optional[Dict[str, str]]:
     head = extract_subject_head(subject_text)
 
@@ -337,9 +319,7 @@ def learn_from_semantic_result(result: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-# ==========================================
-# 8. バッチ学習
-# ==========================================
+# バッチ学習
 def learn_from_sentences(sentences: List[str]) -> Dict[str, Any]:
     from labeler import semantic_label
 
